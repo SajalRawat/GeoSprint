@@ -1,6 +1,5 @@
 const globeEl = document.getElementById("globeViz");
-const globe = Globe()
-  (globeEl)
+const globe = Globe()(globeEl)
   .globeImageUrl('//unpkg.com/three-globe/example/img/earth-blue-marble.jpg')
   .bumpImageUrl('//unpkg.com/three-globe/example/img/earth-topology.png');
 
@@ -15,7 +14,6 @@ const countryNameEl = document.getElementById("countryName");
 const countryInfoEl = document.getElementById("countryInfo");
 const closeBtn = document.getElementById("closeBtn");
 
-// Initial globe animation
 setTimeout(() => globeEl.classList.add("active"), 300);
 
 closeBtn.addEventListener("click", () => {
@@ -29,7 +27,6 @@ closeBtn.addEventListener("click", () => {
   globeEl.classList.add("active");
 });
 
-// Load country data
 fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/world.geojson')
   .then(res => res.json())
   .then(countries => {
@@ -47,14 +44,12 @@ fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/wor
         countryNameEl.textContent = countryName;
         countryInfoEl.textContent = "Loading...";
 
-        // Rotate & zoom to country centroid
         if (d && d.geometry && d.geometry.type === "Polygon") {
-          const coords = d.geometry.coordinates[0][0]; 
+          const coords = d.geometry.coordinates[0][0];
           const lng = coords[0], lat = coords[1];
           globe.pointOfView({ lat, lng, altitude: 1.5 }, 2000);
         }
 
-        // Fetch summary from Wikipedia API
         fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(countryName)}`)
           .then(r => r.json())
           .then(data => {
@@ -68,7 +63,6 @@ fetch('https://raw.githubusercontent.com/holtzy/D3-graph-gallery/master/DATA/wor
             countryInfoEl.textContent = "Error loading information.";
           });
 
-        // Animate globe out & show info box
         setTimeout(() => {
           globeEl.classList.remove("active");
           globeEl.classList.add("hidden");
